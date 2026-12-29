@@ -15,8 +15,9 @@ for r, k, v, t in observations:
         vals[k].append(float(t))
         out[k] = v if v == "42" else "HTTP " + v
 rows = sorted((stats.median(a), sorted(a)[18], k, out[k]) for k, a in vals.items())
-assert len(rows) == 9 and all(len(a) == 20 for a in vals.values())
-im = Image.new("RGB", (2000, 1480), "#faf9f5")
+assert rows and all(len(a) == 20 for a in vals.values())
+extra = max(0, len(rows) - 9) * 96
+im = Image.new("RGB", (2000, 1480 + extra), "#faf9f5")
 d = ImageDraw.Draw(im)
 ink = "#23231f"
 grey = "#61615c"
@@ -70,13 +71,13 @@ for i, (med, p, k, o) in enumerate(rows):
     table += f"| {k} | {o} | {med:,.0f} ms | {p:,.0f} ms |\n"
 label(
     100,
-    1331,
+    1331 + extra,
     "Cloud APIs rejected the requests. Docker calculated 6 × 7 locally.",
     37,
 )
 label(
     100,
-    1396,
+    1396 + extra,
     "Times include CLI startup and network latency where applicable. No cloud sandbox was started.",
     35,
     grey,
