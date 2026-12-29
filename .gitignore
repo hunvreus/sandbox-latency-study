@@ -1,0 +1,6 @@
+/results.csv
+/benchmark.png
+.venv/
+__pycache__/
+.ruff_cache/
+.DS_Store
