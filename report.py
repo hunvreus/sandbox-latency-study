@@ -21,8 +21,8 @@ d = ImageDraw.Draw(im)
 ink = "#23231f"
 grey = "#61615c"
 rule = "#d8d7cf"
-teal = "#35756b"
-clay = "#c37150"
+rejected = "#b34433"
+correct = "#216857"
 
 
 def label(x, y, s, z, c=ink, a="lm", font="Arial"):
@@ -50,7 +50,7 @@ label(
 for x, s, a in [
     (100, "Service or command", "lm"),
     (552, "Result", "lm"),
-    (865, "Median latency (ms)", "lm"),
+    (902, "Median latency (ms)", "lm"),
     (1900, "p95 (ms)", "rm"),
 ]:
     label(x, 341, s, 34, grey, a)
@@ -58,12 +58,13 @@ d.line((100, 388, 1900, 388), ink, 2)
 table = ""
 for i, (med, p, k, o) in enumerate(rows):
     y = 442 + i * 96
-    color = teal if o != "42" else clay
+    color = rejected if o != "42" else correct
     label(100, y, k, 43)
-    label(552, y, o, 39, color)
-    w = med / rows[-1][0] * 738
-    d.rectangle((865, y - 20, 865 + w, y + 20), color)
-    label(890 + w, y, f"{med:,.0f}", 38)
+    result = "42 · Correct" if o == "42" else f"{o[-3:]} · Rejected"
+    label(552, y, result, 39, color)
+    w = med / rows[-1][0] * 690
+    d.rectangle((902, y - 20, 902 + w, y + 20), color)
+    label(927 + w, y, f"{med:,.0f}", 38)
     label(1900, y, f"{p:,.0f}", 38, ink, "rm")
     d.line((100, y + 48, 1900, y + 48), rule, 2)
     table += f"| {k} | {o} | {med:,.0f} ms | {p:,.0f} ms |\n"
